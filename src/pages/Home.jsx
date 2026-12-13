@@ -1360,33 +1360,29 @@ export default function Home() {
               </motion.div>
             </div>
 
+            {/* Image container */}
             <div className="relative">
-              {/* Soft glow behind the image (a shadow would be clipped by the reveal) */}
+              {/* Soft glow behind the image */}
               <div
                 aria-hidden="true"
                 className="absolute -inset-4 rounded-[36px] bg-gradient-to-tr from-blue-500/20 to-cyan-300/20 blur-2xl"
               />
 
-              <motion.div
-                initial={
-                  reduce ? false : { clipPath: "inset(0 0 100% 0 round 28px)" }
-                }
-                whileInView={{ clipPath: "inset(0 0 0% 0 round 28px)" }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 1.1, ease }}
-                className="relative overflow-hidden rounded-[28px] h-[360px] sm:h-[460px]"
-              >
-                <motion.img
+              {/* Image wrapper */}
+              <div className="relative overflow-hidden rounded-[28px] h-[300px] sm:h-[460px]">
+                <img
                   src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85"
                   alt="Technology team collaborating"
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
-                  style={reduce ? undefined : { y: introY, scale: 1.2 }}
+                  fetchPriority="high"
                   className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-tr from-blue-900/30 via-transparent to-cyan-300/10" />
-              </motion.div>
 
+                <div className="absolute inset-0 bg-gradient-to-tr from-blue-900/30 via-transparent to-cyan-300/10" />
+              </div>
+
+              {/* Innovation card */}
               <motion.div
                 {...reveal}
                 custom={5}
